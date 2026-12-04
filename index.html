@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<!-- 4-dic: puerta de la app. La app de verdad está cifrada en app.enc y solo se abre con la llave que la hoja
+     entrega a las personas de la lista (correo) o a quien tenga la clave del equipo mientras siga encendida. -->
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
+<title>Conjunto Amurallado Tschudi</title>
+<meta name="theme-color" content="#1B2326">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tschudi">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="icon" href="icono-192.png">
+<!-- 30-nov: tarjeta de vista previa al compartir el enlace (WhatsApp, Facebook); imagen hecha con hacer_vista_previa.py -->
+<meta name="description" content="Daños por lluvia, clima y recorridos del conjunto amurallado Tschudi (Nik An). Unidad Centro Panamericano · Complejo Arqueológico Chan Chan · Ministerio de Cultura.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Conjunto Amurallado Tschudi">
+<meta property="og:title" content="Conjunto Amurallado Tschudi · Unidad Centro Panamericano">
+<meta property="og:description" content="Daños por lluvia, clima y recorridos del conjunto amurallado Tschudi (Nik An), Complejo Arqueológico Chan Chan.">
+<meta property="og:url" content="https://ucp-chanchan.github.io/">
+<meta property="og:image" content="https://ucp-chanchan.github.io/vista-previa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_PE">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--card:#fff;--ink:#1B2326;--muted:#5d6b70;--line:#d9dcd8;--campo:#f3f2ef;--rojo:#C62828;--a1:#13708F;--a2:#1A93B8}
+@media (prefers-color-scheme: dark){:root{--card:#1d2629;--ink:#ECEFF0;--muted:#9AA7AB;--line:#33403f;--campo:#141b1d;--rojo:#FF8A80}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);
+  background:linear-gradient(180deg,rgba(14,19,21,.45),rgba(14,19,21,.9)),url("mapa/o2018.webp") center/cover no-repeat #1B2326;background-attachment:fixed;
+  display:flex;align-items:center;justify-content:center;padding:16px;min-height:100%}
+.p{width:100%;max-width:380px;display:flex;flex-direction:column;gap:14px}
+.top{display:flex;flex-direction:column;align-items:center;text-align:center;color:#fff;gap:4px;margin-bottom:6px}
+.top img{width:76px;height:76px;border-radius:20px;box-shadow:0 8px 28px rgba(0,0,0,.45);margin-bottom:10px}
+.t{font-size:24px;font-weight:700;line-height:1.15}
+.u{font-size:13px;opacity:.8}
+form{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+label{font-weight:650;font-size:14px}
+input{font-size:18px;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--campo);color:var(--ink);width:100%}
+input.cod{font:700 30px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.35em;text-align:center;padding:12px 6px}
+.ay{margin:0;font-size:13px;color:var(--muted);line-height:1.45}
+button.b{border:0;border-radius:12px;min-height:50px;font-size:16px;font-weight:650;color:#fff;background:linear-gradient(135deg,var(--a1),var(--a2));cursor:pointer}
+button.b:disabled{opacity:.6}
+.l{border:0;background:none;color:var(--muted);font-size:13px;text-decoration:underline;padding:0;cursor:pointer}
+.ls{display:flex;justify-content:space-between;gap:10px}
+.alt{align-self:center;color:rgba(255,255,255,.85);font-size:13.5px;padding:6px}
+.m{margin:0;font-size:13.5px;color:var(--rojo);line-height:1.4}
+.m:empty{display:none}
+.abre{color:#fff;text-align:center;font-size:15px;opacity:.9}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="p">
+  <div class="top"><img src="icono-192.png" alt=""><div class="t">Conjunto Amurallado Tschudi</div><div class="u">Chan Chan · Unidad Centro Panamericano</div></div>
+  <p class="abre" id="abre">Abriendo la app…</p>
+  <form id="fc" hidden novalidate>
+    <div id="p1"><label for="correo">Tu correo</label>
+      <input id="correo" type="email" autocomplete="email" inputmode="email" placeholder="nombre@gmail.com" style="margin-top:8px">
+      <p class="ay" style="margin-top:8px">Te llega un código de 6 números. Solo entran las personas que el encargado agregó.</p></div>
+    <div id="p2" hidden><p class="ay" id="dic"></p>
+      <input id="cod" class="cod" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" aria-label="Código de 6 números" style="margin:8px 0">
+      <div class="ls"><button type="button" class="l" id="otro">Pedir otro código</button><button type="button" class="l" id="camb">Cambiar correo</button></div></div>
+    <button type="submit" class="b" id="bc">Enviarme el código</button>
+    <p class="m" id="mc" role="status"></p>
+  </form>
+  <form id="fk" hidden novalidate>
+    <label for="clave">Clave del equipo</label>
+    <input id="clave" type="password" inputmode="numeric" maxlength="12" class="cod" placeholder="Clave" aria-label="Clave del equipo">
+    <button type="submit" class="b" id="bk">Entrar</button>
+    <p class="m" id="mk" role="status"></p>
+  </form>
+  <button type="button" class="l alt" id="alt" hidden>Entrar con la clave del equipo</button>
+</div>
+<script>
+(function(){
+"use strict";
+const API="https://script.google.com/macros/s/AKfycbwaFp1Prn7CBWHZQHsAYVNMReu_haMcvKxPKrFKcUm5e31wFsbRX_yQz-5TgbJFijG3/exec";
+const $=id=>document.getElementById(id);
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+let correo="",claveEncendida=true,modo="correo";
+async function api(clave,fn,args){
+  let j;
+  try{const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({clave,fn,args:args||[]}),credentials:"omit",redirect:"follow"});
+    if(!r.ok)throw new Error("HTTP "+r.status);j=await r.json()}
+  catch(e){throw new Error("SIN_SENAL")}
+  if(j&&j.ok)return j.data;throw new Error(String((j&&j.error)||"Error"));
+}
+function texto(e){const m=String((e&&e.message)||e);
+  if(m==="SIN_SENAL")return "No hay señal. Para entrar la primera vez necesitas internet; después la app funciona sin señal.";
+  if(/No permitido/.test(m))return "La hoja todavía no tiene la versión nueva. Avísale al encargado.";
+  return m.replace(/^[\s\S]*?(CORREO|CODIGO|BLOQUEO|CLAVE|SIN_CLAVE):\s*/,"").replace(/^./,x=>x.toUpperCase())}
+function b64(s){const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+async function abrir(llave){
+  const r=await fetch("app.enc",{cache:"no-cache"}).catch(()=>caches.match("app.enc"));
+  if(!r||!r.ok)throw new Error("SIN_APP");
+  const d=new Uint8Array(await r.arrayBuffer());
+  const k=await crypto.subtle.importKey("raw",b64(llave),"AES-GCM",false,["decrypt"]);
+  const p=await crypto.subtle.decrypt({name:"AES-GCM",iv:d.slice(0,12)},k,d.slice(12));
+  let html=new TextDecoder().decode(p);
+  html=html.replace(/https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec/g,API);
+  document.open();document.write(html);document.close();
+}
+async function intentar(){
+  const llave=ls.get("tschudi-llave22"),clave=ls.get("claveTschudi");
+  if(llave){try{await abrir(llave);return}catch(e){if(String(e.message)==="SIN_APP"&&!navigator.onLine){$("abre").textContent="Sin señal y sin copia guardada. Ábrela otra vez con internet.";return}}}
+  // Sin llave (o la llave cambió): quien ya tenía sesión o clave la pide a la hoja
+  if(clave){try{const k=await api(clave,"llave",[]);ls.set("tschudi-llave22",k);await abrir(k);return}
+    catch(e){const m=String(e.message);if(m==="SIN_SENAL"){$("abre").textContent="Sin señal. Ábrela otra vez cuando tengas internet.";return}
+      if(/CLAVE|sesi/.test(m)){ls.set("claveTschudi","");ls.set("tschudi-claveInf","");mostrar(texto(e));return}}}
+  mostrar("");
+}
+function mostrar(msg){
+  $("abre").hidden=true;ponerModo("correo");$("correo").value=ls.get("tschudi-correo")||"";if(msg)$("mc").textContent=msg;
+  api("","modoAcceso",[]).then(r=>{claveEncendida=!!(r&&r.clave);ponerModo(modo==="clave"&&!claveEncendida?"correo":modo)}).catch(()=>{});
+}
+function ponerModo(m){modo=m;$("fc").hidden=m!=="correo";$("fk").hidden=m!=="clave";
+  $("alt").textContent=m==="correo"?"Entrar con la clave del equipo":"Entrar con mi correo";$("alt").hidden=m==="correo"&&!claveEncendida;
+  setTimeout(()=>{const x=m==="correo"?($("p2").hidden?$("correo"):$("cod")):$("clave");if(x)x.focus()},60)}
+function paso(n){$("p1").hidden=n!==1;$("p2").hidden=n!==2;$("bc").textContent=n===1?"Enviarme el código":"Entrar";$("mc").textContent="";if(n===2)$("cod").value=""}
+function oculta(c){const m=String(c).match(/^(.)(.*?)(@.*)$/);return m?m[1]+"•".repeat(Math.min(6,Math.max(2,m[2].length)))+m[3]:c}
+async function pedir(otraVez){
+  const c=(otraVez?correo:$("correo").value).trim().toLowerCase();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c)){$("mc").textContent="Escribe tu correo completo, por ejemplo nombre@gmail.com.";return}
+  $("bc").disabled=true;$("mc").textContent="Enviando el código…";
+  try{const r=await api("","pedirCodigo",[c]);correo=c;ls.set("tschudi-correo",c);paso(2);
+    $("dic").textContent=(r&&r.nombre?"Hola, "+r.nombre+". ":"")+"Te mandamos un código a "+oculta(c)+". Si no lo ves, revisa «Spam» o «Promociones».";
+    if(otraVez)$("mc").textContent="Listo, te mandamos otro código.";$("cod").focus()}
+  catch(e){$("mc").textContent=texto(e)}finally{$("bc").disabled=false}
+}
+async function entrar(){
+  const cod=$("cod").value.replace(/\D/g,"");if(cod.length!==6){$("mc").textContent="El código tiene 6 números.";return}
+  if($("bc").disabled)return;$("bc").disabled=true;$("mc").textContent="Revisando…";
+  const ua=navigator.userAgent,eq=/iPad/.test(ua)?"iPad":/iPhone/.test(ua)?"iPhone":/Android/.test(ua)?"Android":"Computadora";
+  try{const r=await api("","entrarCodigo",[correo,cod,eq]);
+    ls.set("claveTschudi",r.token);ls.set("tschudi-tok22",r.token);ls.set("tschudi-correo",r.correo);if(r.nombre)ls.set("tschudi-resp",r.nombre);
+    ls.set("tschudi-claveInf",r.papel==="Encargado"?r.token:"");ls.set("tschudi-llave22",r.llave);
+    $("mc").textContent="Abriendo la app…";await abrir(r.llave)}
+  catch(e){$("mc").textContent=texto(e);$("bc").disabled=false}
+}
+async function conClave(ev){ev.preventDefault();
+  const c=$("clave").value.trim();if(!c){$("mk").textContent="Escribe la clave.";return}
+  $("bk").disabled=true;$("mk").textContent="Revisando…";
+  try{const r=await api(c,"probarClave",[]);ls.set("claveTschudi",c);ls.set("tschudi-claveInf",r&&r.encargado?c:"");ls.set("tschudi-llave22",r.llave);
+    $("mk").textContent="Abriendo la app…";await abrir(r.llave)}
+  catch(e){$("mk").textContent=/CLAVE:\s*clave/.test(String(e.message))?"Clave equivocada. Inténtalo otra vez.":texto(e);$("bk").disabled=false}
+}
+$("fc").addEventListener("submit",ev=>{ev.preventDefault();if(!$("p2").hidden)entrar();else pedir(false)});
+$("cod").addEventListener("input",()=>{const x=$("cod");x.value=x.value.replace(/\D/g,"").slice(0,6);if(x.value.length===6)entrar()});
+$("otro").onclick=()=>pedir(true);$("camb").onclick=()=>paso(1);
+$("fk").addEventListener("submit",conClave);
+$("alt").onclick=()=>ponerModo(modo==="correo"?"clave":"correo");
+intentar().catch(()=>mostrar(""));
+})();
+</script>
+</body>
+</html>
