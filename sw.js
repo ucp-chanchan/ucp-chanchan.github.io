@@ -1,6 +1,6 @@
 /* Lluvias Tschudi — guarda la app y el mapa en el equipo para abrirlos sin señal.
    La versión cambia en cada publicación (construir_web.py), así se renuevan página y capas. */
-const V = "tschudi-app-20261204234819";
+const V = "tschudi-app-20261204235441";
 const MAPA = "tschudi-mapa-v1";              // mosaicos de la foto 2018 (no cambian)
 const BASE = ["./", "index.html", "app.enc", "manifest.webmanifest", "icono-180.png", "icono-192.png", "icono-512.png",
   "mapa/o2018.webp", "mapa/mosaicos.json", "capas/agua_5mm.webp", "capas/agua_10mm.webp", "capas/agua_20mm.webp",
