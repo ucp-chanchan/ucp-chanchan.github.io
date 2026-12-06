@@ -139,7 +139,7 @@ async function entrar(){
   const ua=navigator.userAgent,eq=/iPad/.test(ua)?"iPad":/iPhone/.test(ua)?"iPhone":/Android/.test(ua)?"Android":"Computadora";
   try{const r=await api("","entrarCodigo",[correo,cod,eq]);
     ls.set("claveTschudi",r.token);ls.set("tschudi-tok22",r.token);ls.set("tschudi-correo",r.correo);if(r.nombre)ls.set("tschudi-resp",r.nombre);
-    ls.set("tschudi-claveInf",r.papel==="Encargado"?r.token:"");ls.set("tschudi-llave22",r.llave);
+    ls.set("tschudi-claveInf",r.papel==="Encargado"?r.token:"");ls.set("tschudi-papel",r.papel||"");ls.set("tschudi-llave22",r.llave);
     $("mc").textContent="Abriendo la app…";await abrir(r.llave)}
   catch(e){$("mc").textContent=texto(e);$("bc").disabled=false}
 }
